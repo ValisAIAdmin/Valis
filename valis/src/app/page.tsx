@@ -1,131 +1,103 @@
-'use client'
-
-import { useEffect } from 'react'
-import { Layout } from '@/components/layout/Layout'
-import { HomeView } from '@/components/views/HomeView'
-import { BuilderView } from '@/components/views/BuilderView'
-import { ProjectsView } from '@/components/views/ProjectsView'
-import { PromptLibrary } from '@/components/views/PromptLibrary'
-import { useStore } from '@/store/useStore'
-
-// Mock user data for development
-const mockUser = {
-  id: '1',
-  email: 'demo@valis.ai',
-  name: 'Demo User',
-  credits: 1500,
-  subscription: 'free' as const,
-  referralCode: 'DEMO123'
-}
+import Image from "next/image";
 
 export default function Home() {
-  const { currentView, setUser, user } = useStore()
-
-  // Initialize mock user for development
-  useEffect(() => {
-    if (!user) {
-      setUser(mockUser)
-    }
-  }, [user, setUser])
-
-  const renderCurrentView = () => {
-    switch (currentView) {
-      case 'home':
-        return <HomeView />
-      case 'builder':
-        return <BuilderView />
-      case 'projects':
-        return <ProjectsView />
-      case 'referrals':
-        return (
-          <div className="p-6">
-            <h1 className="text-2xl font-bold mb-4">Referrals System</h1>
-            <div className="space-y-4">
-              <p className="text-gray-400">Invite friends and earn 500 credits for each successful signup!</p>
-              <div className="bg-valis-surface p-4 rounded-lg">
-                <p className="text-sm text-gray-400 mb-2">Your referral code:</p>
-                <code className="bg-valis-background px-3 py-2 rounded text-valis-secondary">
-                  {user?.referralCode || 'DEMO123'}
-                </code>
-              </div>
-              <p className="text-sm text-gray-500">Full referrals system coming soon...</p>
-            </div>
-          </div>
-        )
-      case 'store':
-        return (
-          <div className="p-6">
-            <h1 className="text-2xl font-bold mb-4">Credit Store</h1>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-valis-surface p-6 rounded-lg border border-valis-surfaceHover">
-                <h3 className="text-lg font-semibold mb-2">Beginner</h3>
-                <p className="text-2xl font-bold text-valis-primary mb-2">$24.99/mo</p>
-                <p className="text-sm text-gray-400 mb-4">+10% credits bonus</p>
-                <ul className="text-sm space-y-1 text-gray-300">
-                  <li>• 5,000 credits/month</li>
-                  <li>• Priority support</li>
-                  <li>• Advanced templates</li>
-                </ul>
-              </div>
-              <div className="bg-valis-surface p-6 rounded-lg border border-valis-primary">
-                <h3 className="text-lg font-semibold mb-2">Advanced</h3>
-                <p className="text-2xl font-bold text-valis-primary mb-2">$49.99/mo</p>
-                <p className="text-sm text-gray-400 mb-4">+10% credits bonus</p>
-                <ul className="text-sm space-y-1 text-gray-300">
-                  <li>• 12,000 credits/month</li>
-                  <li>• Priority support</li>
-                  <li>• All templates</li>
-                  <li>• GitHub integration</li>
-                </ul>
-              </div>
-              <div className="bg-valis-surface p-6 rounded-lg border border-valis-surfaceHover">
-                <h3 className="text-lg font-semibold mb-2">Expert</h3>
-                <p className="text-2xl font-bold text-valis-primary mb-2">$99.99/mo</p>
-                <p className="text-sm text-gray-400 mb-4">+10% credits bonus</p>
-                <ul className="text-sm space-y-1 text-gray-300">
-                  <li>• 30,000 credits/month</li>
-                  <li>• Priority support</li>
-                  <li>• All features</li>
-                  <li>• Custom templates</li>
-                </ul>
-              </div>
-            </div>
-            <p className="text-sm text-gray-500 mt-6">Full Stripe integration coming soon...</p>
-          </div>
-        )
-      case 'settings':
-        return (
-          <div className="p-6">
-            <h1 className="text-2xl font-bold mb-4">Settings</h1>
-            <div className="space-y-6 max-w-2xl">
-              <div className="bg-valis-surface p-4 rounded-lg">
-                <h3 className="font-semibold mb-2">Profile</h3>
-                <div className="space-y-2 text-sm">
-                  <p><span className="text-gray-400">Name:</span> {user?.name}</p>
-                  <p><span className="text-gray-400">Email:</span> {user?.email}</p>
-                  <p><span className="text-gray-400">Plan:</span> {user?.subscription || 'Free'}</p>
-                </div>
-              </div>
-              <div className="bg-valis-surface p-4 rounded-lg">
-                <h3 className="font-semibold mb-2">Preferences</h3>
-                <div className="space-y-2 text-sm text-gray-400">
-                  <p>• Theme: Dark Mode</p>
-                  <p>• Language: English</p>
-                  <p>• Notifications: Enabled</p>
-                </div>
-              </div>
-              <p className="text-sm text-gray-500">Full settings panel coming soon...</p>
-            </div>
-          </div>
-        )
-      default:
-        return <HomeView />
-    }
-  }
-
   return (
-    <Layout>
-      {renderCurrentView()}
-    </Layout>
-  )
+    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
+      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+        <Image
+          className="dark:invert"
+          src="/next.svg"
+          alt="Next.js logo"
+          width={180}
+          height={38}
+          priority
+        />
+        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
+          <li className="mb-2 tracking-[-.01em]">
+            Get started by editing{" "}
+            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
+              src/app/page.tsx
+            </code>
+            .
+          </li>
+          <li className="tracking-[-.01em]">
+            Save and see your changes instantly.
+          </li>
+        </ol>
+
+        <div className="flex gap-4 items-center flex-col sm:flex-row">
+          <a
+            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
+            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              className="dark:invert"
+              src="/vercel.svg"
+              alt="Vercel logomark"
+              width={20}
+              height={20}
+            />
+            Deploy now
+          </a>
+          <a
+            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
+            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read our docs
+          </a>
+        </div>
+      </main>
+      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+        <a
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Image
+            aria-hidden
+            src="/file.svg"
+            alt="File icon"
+            width={16}
+            height={16}
+          />
+          Learn
+        </a>
+        <a
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Image
+            aria-hidden
+            src="/window.svg"
+            alt="Window icon"
+            width={16}
+            height={16}
+          />
+          Examples
+        </a>
+        <a
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Image
+            aria-hidden
+            src="/globe.svg"
+            alt="Globe icon"
+            width={16}
+            height={16}
+          />
+          Go to nextjs.org →
+        </a>
+      </footer>
+    </div>
+  );
 }
