@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  email     String   @unique
+  credits   Int      @default(1500)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  projects  Project[]
+  referrals Referral[] @relation("UserReferrals")
+  referred  Referral[] @relation("ReferredUser")
+
+  @@map("users")
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  messages  Json     @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("projects")
+}
+
+model Referral {
+  id         String   @id @default(cuid())
+  userId     String
+  referredBy String
+  createdAt  DateTime @default(now())
+
+  // Relations
+  user     User @relation("UserReferrals", fields: [userId], references: [id], onDelete: Cascade)
+  referrer User @relation("ReferredUser", fields: [referredBy], references: [id], onDelete: Cascade)
+
+  @@unique([userId, referredBy])
+  @@map("referrals")
+}
